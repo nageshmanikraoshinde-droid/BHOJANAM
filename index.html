@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHOJANAM – Discover the best food & drinks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #E8232A;
+      --red-dark: #c01a20;
+      --cream: #FFF9F4;
+      --charcoal: #1a1a1a;
+      --mid: #555; 
+       
+      --light: #f2f2f2;
+      --border: #e0e0e0;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Logo as image link */
+    .nav-logo-link { display: flex; align-items: center; text-decoration: none; gap: 10px; }
+    .nav-logo-img { height: 42px; width: auto; display: block; }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; font-weight: 900;
+      color: var(--red); letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .nav-logo-text span { color: var(--charcoal); }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a {
+      text-decoration: none; color: var(--charcoal);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: var(--light); }
+
+    /* Add Restaurant button */
+    .btn-add-restaurant {
+      border: 1.5px solid var(--charcoal) !important;
+      color: var(--charcoal) !important;
+      border-radius: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-add-restaurant:hover { background: var(--charcoal) !important; color: #fff !important; }
+    .btn-add-restaurant svg { flex-shrink: 0; }
+
+    .btn-login {
+       background: var(--red) !important; color: #fff !important;
+      border-radius: 8px;
+    }
+    .btn-login:hover { background: var(--red-dark) !important; }
+
+    .btn-signup {
+      background: var(--red) !important; color: #fff !important;
+      border-radius: 8px;
+    }
+    .btn-signup:hover { background: var(--red-dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 520px;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 48px 80px; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #2c0a0b 0%, #5a1010 40%, #2c1a0b 100%);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 70% 30%, rgba(232,35,42,0.18) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(255,150,50,0.12) 0%, transparent 40%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 660px; }
+    .hero-eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 16px;
+    }
+
+    /* Hero logo image */
+    .hero-logo-wrap { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+    .hero-logo-img { height: 70px; width: auto; filter: brightness(0) invert(1); opacity: 0.92; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 7vw, 80px);
+      font-weight: 900; line-height: 1; color: #fff;
+    }
+    .hero h1 .accent { color: var(--red); }
+    .hero-sub {
+      font-size: clamp(18px, 2.5vw, 24px);
+      color: rgba(255,255,255,0.80); margin-bottom: 36px; font-weight: 400;
+    }
+    .hero-sub strong { color: #fff; font-weight: 600; }
+
+    .search-bar {
+      display: flex; align-items: center; background: #fff;
+      border-radius: 50px; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25); max-width: 620px;
+    }
+    .search-location {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 18px; border-right: 1.5px solid #e0e0e0;
+      min-width: 160px; cursor: pointer;
+    }
+    .search-location svg { color: var(--red); flex-shrink: 0; }
+    .search-location select {
+      border: none; outline: none; font-size: 14px; font-weight: 500;
+      color: var(--charcoal); background: transparent; cursor: pointer; width: 100%;
+    }
+    .search-input-wrap { display: flex; align-items: center; gap: 10px; flex: 1; padding: 0 20px; }
+    .search-input-wrap svg { color: #aaa; flex-shrink: 0; }
+    .search-input-wrap input {
+      border: none; outline: none; font-size: 15px; color: var(--charcoal);
+      background: transparent; width: 100%; padding: 18px 0;
+    }
+    .search-input-wrap input::placeholder { color: #aaa; }
+    .search-bar button {
+      background: var(--red); color: #fff; border: none; cursor: pointer;
+      padding: 18px 28px; font-size: 15px; font-weight: 600;
+      transition: background 0.2s; white-space: nowrap;
+    }
+    .search-bar button:hover { background: var(--red-dark); }
+
+    .hero-food-art {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; z-index: 2; opacity: 0.92;
+    }
+    .food-bubble {
+      width: 110px; height: 110px; border-radius: 50%; overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center; font-size: 56px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      animation: floatBubble 4s ease-in-out infinite;
+    }
+    .food-bubble:nth-child(2) { animation-delay: 0.6s; margin-top: 30px; }
+    .food-bubble:nth-child(3) { animation-delay: 1.2s; }
+    .food-bubble:nth-child(4) { animation-delay: 1.8s; margin-top: 30px; }
+    @keyframes floatBubble { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    /* ── SECTIONS ── */
+    .section { padding: 72px 48px; }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px,4vw,40px); font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+    .section-sub { font-size: 15px; color: var(--mid); margin-bottom: 40px; }
+
+    .modes { background: #fff; }
+    .modes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 24px; }
+    .mode-card { border-radius: var(--radius); overflow: hidden; cursor: pointer; position: relative; aspect-ratio: 4/3; box-shadow: var(--shadow); transition: transform 0.25s, box-shadow 0.25s; }
+    .mode-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.16); }
+    .mode-card-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 90px; }
+    .mode-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 100%); }
+    .mode-card-label { position: absolute; bottom: 20px; left: 20px; font-size: 22px; font-weight: 700; color: #fff; font-family: 'Playfair Display', serif; }
+    .mode-card-sub { position: absolute; bottom: 6px; left: 20px; font-size: 12px; color: rgba(255,255,255,0.7); }
+    .mode-card-badge { position: absolute; top: 14px; right: 14px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+
+    .cuisines { background: var(--cream); }
+    .cuisine-scroll { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cuisine-chip { display: flex; flex-direction: column; align-items: center; gap: 8px; background: #fff; border-radius: 12px; padding: 16px 20px; cursor: pointer; border: 1.5px solid var(--border); transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; min-width: 90px; }
+    .cuisine-chip:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: 0 6px 18px rgba(232,35,42,0.12); }
+    .cuisine-chip.active { border-color: var(--red); background: #FFF0F0; }
+    .cuisine-chip span:first-child { font-size: 32px; }
+    .cuisine-chip span:last-child { font-size: 12px; font-weight: 600; color: var(--charcoal); }
+
+    .restaurants { background: #fff; }
+    .restaurants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 24px; }
+    .rest-card { border-radius: var(--radius); overflow: hidden; background: var(--cream); border: 1.5px solid var(--border); cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; }
+    .rest-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .rest-img { width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; font-size: 72px; position: relative; }
+    .rest-badge { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--red); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; border: 1.5px solid var(--red); }
+    .rest-fav { position: absolute; top: 12px; right: 12px; background: #fff; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .rest-info { padding: 16px; }
+    .rest-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .rest-tags { font-size: 13px; color: var(--mid); margin-bottom: 10px; }
+    .rest-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 500; }
+    .rest-rating { display: flex; align-items: center; gap: 4px; background: #28a745; color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; }
+    .rest-time { color: var(--mid); }
+    .rest-cost { color: var(--mid); }
+
+    .offers { background: var(--cream); }
+    .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 20px; }
+    .offer-card { border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+    .offer-card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.12); }
+    .offer-pct { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 900; color: #fff; line-height: 1; }
+    .offer-desc { font-size: 15px; color: rgba(255,255,255,0.85); }
+    .offer-code { display: inline-block; background: rgba(255,255,255,0.2); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 1px; padding: 6px 14px; border-radius: 8px; border: 1.5px dashed rgba(255,255,255,0.5); width: fit-content; }
+
+    footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 60px 48px 32px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-logo-img { height: 48px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; margin-bottom: 16px; display: block; }
+    .footer-brand p { font-size: 14px; line-height: 1.8; max-width: 260px; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+
+    .cart-fab { position: fixed; bottom: 28px; right: 28px; z-index: 200; background: var(--charcoal); color: #fff; border: none; border-radius: 50px; padding: 14px 24px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 32px rgba(0,0,0,0.30); transition: background 0.2s, transform 0.2s; }
+    .cart-fab:hover { background: var(--red); transform: scale(1.05); }
+    .cart-count { background: var(--red); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .btn-login, .btn-add-restaurant { display: none !important; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-food-art { display: none; }
+      .section { padding: 48px 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      footer { padding: 48px 24px 24px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <!-- Logo: SVG image + text -->
+  <a href="#" class="nav-logo-link">
+    <svg class="nav-logo-img" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bowl -->
+      <ellipse cx="26" cy="32" rx="20" ry="10" fill="#E8232A"/>
+      <ellipse cx="26" cy="29" rx="20" ry="10" fill="#c01a20"/>
+      <!-- Steam wisps -->
+      <path d="M18 22 Q16 17 18 13 Q20 9 18 5" stroke="#E8232A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M26 20 Q24 15 26 11 Q28 7 26 3" stroke="#E8232A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M34 22 Q32 17 34 13 Q36 9 34 5" stroke="#E8232A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Rice/food in bowl -->
+      <ellipse cx="26" cy="29" rx="16" ry="7" fill="#fff5ee"/>
+      <circle cx="20" cy="28" r="2.5" fill="#E8232A" opacity="0.7"/>
+      <circle cx="26" cy="27" r="2" fill="#c01a20" opacity="0.6"/>
+      <circle cx="32" cy="29" r="2.5" fill="#E8232A" opacity="0.7"/>
+      <circle cx="23" cy="31" r="1.8" fill="#c01a20" opacity="0.5"/>
+      <circle cx="29" cy="30" r="2" fill="#E8232A" opacity="0.6"/>
+    </svg>
+    <div class="nav-logo-text">BHOJANAM<span>.</span></div>
+  </a>
+
+  <div class="nav-links">
+    <!-- Add Restaurant button -->
+    <!-- <a href="#" class="btn-add-restaurant">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      Add Restaurant
+    </a> -->
+    <a href="login.php" class="btn-login">Log in</a>
+    <a href="register.php" class="btn-signup">Sign up</a>
+      
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">🍱 India's favourite food guide</span>
+
+    <!-- Hero logo + name in one row -->
+    <div class="hero-logo-wrap">
+      <svg class="hero-logo-img" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="26" cy="32" rx="20" ry="10" fill="#fff"/>
+        <ellipse cx="26" cy="29" rx="20" ry="10" fill="#f0f0f0"/>
+        <path d="M18 22 Q16 17 18 13 Q20 9 18 5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M26 20 Q24 15 26 11 Q28 7 26 3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M34 22 Q32 17 34 13 Q36 9 34 5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <ellipse cx="26" cy="29" rx="16" ry="7" fill="#E8232A" opacity="0.15"/>
+        <circle cx="20" cy="28" r="2.5" fill="#fff" opacity="0.8"/>
+        <circle cx="26" cy="27" r="2" fill="#fff" opacity="0.7"/>
+        <circle cx="32" cy="29" r="2.5" fill="#fff" opacity="0.8"/>
+        <circle cx="23" cy="31" r="1.8" fill="#fff" opacity="0.6"/>
+        <circle cx="29" cy="30" r="2" fill="#fff" opacity="0.7"/>
+      </svg>
+      <h1>BHOJANAM<span class="accent">.</span></h1>
+    </div>
+
+    <p class="hero-sub">Discover the best food & drinks in <strong>MAHARASTRA</strong></p>
+    <div class="search-bar">
+      <div class="search-location">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <select>
+          <option>PARBHANI</option><option>NASHIK</option><option>MUMBAI</option>
+          <option>NANDED</option><option>PUNE</option><option>GOA</option>
+        </select>
+      </div>
+      <div class="search-input-wrap">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Search for restaurant, cuisine or a dish" id="searchInput"/>
+      </div>
+      <button onclick="handleSearch()">Search</button>
+    </div>
+  </div>
+  <div class="hero-food-art">
+    <div class="food-bubble">🍛</div>
+    <div class="food-bubble">🍕</div>
+    <div class="food-bubble">🍜</div>
+    <div class="food-bubble">🍣</div>
+  </div>
+</section>
+
+<!-- ORDER MODES -->
+<section class="section modes">
+  <div class="section-label">What are you looking for?</div>
+  <div class="section-title">How would you like to eat?</div>
+  <p class="section-sub">Choose your experience and we'll find the best options near you.</p>
+  <div class="modes-grid">
+    <div class="mode-card" onclick="selectMode('Order Online')">
+      <div class="mode-card-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🛵</div>
+      <div class="mode-card-overlay"></div>
+      <div class="mode-card-badge">Fast Delivery</div>
+      <div class="mode-card-label">Order Online</div>
+      <div class="mode-card-sub">Delivered to your door</div>
+    </div>
+    <div class="mode-card" onclick="selectMode('Dining Out')">
+      <div class="mode-card-bg" style="background:linear-gradient(135deg,#2d1b00,#5c3a00)">🍽️</div>
+      <div class="mode-card-overlay"></div>
+      <div class="mode-card-label">Dining Out</div>
+      <div class="mode-card-sub">Reserve a table</div>
+    </div>
+    <div class="mode-card" onclick="selectMode('Nightlife')">
+      <div class="mode-card-bg" style="background:linear-gradient(135deg,#0d0023,#220050)">🍸</div>
+      <div class="mode-card-overlay"></div>
+      <div class="mode-card-label">Nightlife</div>
+      <div class="mode-card-sub">Bars, pubs & more</div>
+    </div>
+    <div class="mode-card" onclick="selectMode('Takeaway')">
+      <div class="mode-card-bg" style="background:linear-gradient(135deg,#001a00,#003300)">🥡</div>
+      <div class="mode-card-overlay"></div>
+      <div class="mode-card-label">Takeaway</div>
+      <div class="mode-card-sub">Pick up your order</div>
+    </div>
+  </div>
+</section>
+
+<!-- CUISINES -->
+<section class="section cuisines">
+  <div class="section-label">Browse by taste</div>
+  <div class="section-title">What's your craving?</div>
+  <p class="section-sub">Tap a cuisine to explore restaurants near you.</p>
+  <div class="cuisine-scroll" id="cuisines"></div>
+</section>
+
+<!-- OFFERS -->
+<section class="section offers">
+  <div class="section-label">Limited time</div>
+  <div class="section-title">Deals just for you</div>
+  <p class="section-sub">Exclusive discounts on your next order.</p>
+  <div class="offers-grid">
+    <div class="offer-card" style="background:linear-gradient(135deg,#E8232A,#c01a20)">
+      <div class="offer-pct">50% OFF</div>
+      <div class="offer-desc">On your first order above ₹299. New users only.</div>
+      <div class="offer-code">USE: BHOJANAM50</div>
+    </div>
+    <div class="offer-card" style="background:linear-gradient(135deg,#1a6b3a,#0e4524)">
+      <div class="offer-pct">Free Delivery</div>
+      <div class="offer-desc">On all orders above ₹199. Valid till Sunday.</div>
+      <div class="offer-code">USE: FREEDEL</div>
+    </div>
+    <div class="offer-card" style="background:linear-gradient(135deg,#7b3f00,#5c2d00)">
+      <div class="offer-pct">₹100 OFF</div>
+      <div class="offer-desc">On biryani orders from partner restaurants.</div>
+      <div class="offer-code">USE: BIRYANI100</div>
+    </div>
+    <div class="offer-card" style="background:linear-gradient(135deg,#1a1a5e,#0d0d3a)">
+      <div class="offer-pct">30% OFF</div>
+      <div class="offer-desc">Dining out this weekend. Book in advance.</div>
+      <div class="offer-code">USE: DINEOUT30</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section class="section restaurants">
+  <div class="section-label">Popular near you</div>
+  <div class="section-title">Top-rated restaurants</div>
+  <p class="section-sub">Loved by your neighbours. Order in minutes.</p>
+  <div class="restaurants-grid" id="restaurantsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <svg class="footer-logo-img" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bowl icon -->
+        <ellipse cx="24" cy="32" rx="18" ry="9" fill="#fff" opacity="0.9"/>
+        <ellipse cx="24" cy="29" rx="18" ry="9" fill="#fff" opacity="0.7"/>
+        <path d="M16 22 Q14 17 16 13 Q18 9 16 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <path d="M24 20 Q22 15 24 11 Q26 7 24 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <path d="M32 22 Q30 17 32 13 Q34 9 32 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <ellipse cx="24" cy="29" rx="14" ry="6" fill="#E8232A" opacity="0.3"/>
+        <circle cx="19" cy="28" r="2" fill="#fff" opacity="0.7"/>
+        <circle cx="24" cy="27" r="1.8" fill="#fff" opacity="0.6"/>
+        <circle cx="29" cy="28" r="2" fill="#fff" opacity="0.7"/>
+        <!-- Text -->
+        <text x="48" y="34" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="white" opacity="0.9">BHOJANAM</text>
+      </svg>
+      <p>Connecting food lovers with the best restaurants, cafes, and street food in your city since 2010.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Press Kit</a>
+    </div>
+    <div class="footer-col">
+      <h4>For Restaurants</h4>
+      <a href="#">Add Your Restaurant</a><a href="#">Partner Benefits</a><a href="#">Advertise</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Customer Support</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Sitemap</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 BHOJANAM. - Online Gas Management System |
+            T.Y.B.Sc.(CS) Project | Savitribai Phule Pune University<br>
+            Developed by Nagesh Manikrao Shinde </span>
+    <span>Made with ❤️ in India</span>
+  </div>
+</footer>
+
+<button class="cart-fab" id="cartBtn" onclick="openCart()" style="display:none;">
+  🛒 View Cart
+  <div class="cart-count" id="cartCount">0</div>
+</button>
+
+<script>
+  const cuisines = [
+    {emoji:'🍛',name:'Biryani'},{emoji:'🍕',name:'Pizza'},{emoji:'🍔',name:'Burgers'},
+    {emoji:'🍜',name:'Noodles'},{emoji:'🥗',name:'Salads'},{emoji:'🍣',name:'Sushi'},
+    {emoji:'🍗',name:'Chicken'},{emoji:'🥘',name:'Curry'},{emoji:'🧆',name:'Snacks'},
+    {emoji:'🍦',name:'Desserts'},{emoji:'☕',name:'Cafe'},{emoji:'🥤',name:'Drinks'},
+  ];
+
+  const restaurants = [
+    {emoji:'🍛',bg:'#1a0a00',name:'Paradise Biryani',tags:'Biryani, Mughlai',rating:4.6,time:'30 min',cost:'₹300 for two',badge:'Popular'},
+    {emoji:'🍕',bg:'#1a0010',name:'Crust & Co.',tags:'Pizza, Italian, Pasta',rating:4.3,time:'25 min',cost:'₹450 for two',badge:null},
+    {emoji:'🍔',bg:'#001a0a',name:'Burger Bros',tags:'Burgers, American, Shakes',rating:4.1,time:'20 min',cost:'₹350 for two',badge:'Fast delivery'},
+    {emoji:'🍣',bg:'#00001a',name:'Sushi Studio',tags:'Japanese, Sushi, Ramen',rating:4.7,time:'40 min',cost:'₹800 for two',badge:null},
+    {emoji:'🥗',bg:'#0a1a00',name:'Green Bowl',tags:'Healthy, Salads, Wraps',rating:4.4,time:'22 min',cost:'₹280 for two',badge:null},
+    {emoji:'🍗',bg:'#1a0a0a',name:'Chick N Grill',tags:'Chicken, BBQ, Grills',rating:4.2,time:'28 min',cost:'₹400 for two',badge:'Bestseller'},
+    {emoji:'🥘',bg:'#100a1a',name:'Spice Garden',tags:'North Indian, Paneer, Curry',rating:4.5,time:'35 min',cost:'₹500 for two',badge:null},
+    {emoji:'🍦',bg:'#0a001a',name:'Sweet Escape',tags:'Desserts, Ice Cream, Cakes',rating:4.8,time:'18 min',cost:'₹200 for two',badge:'⭐ Top rated'},
+  ];
+
+  let cart = 0;
+
+  const cuisineWrap = document.getElementById('cuisines');
+  cuisines.forEach(c => {
+    const chip = document.createElement('div');
+    chip.className = 'cuisine-chip';
+    chip.innerHTML = `<span>${c.emoji}</span><span>${c.name}</span>`;
+    chip.onclick = () => {
+      document.querySelectorAll('.cuisine-chip').forEach(el => el.classList.remove('active'));
+      chip.classList.add('active');
+      filterRestaurants(c.name);
+    };
+    cuisineWrap.appendChild(chip);
+  });
+
+  function renderRestaurants(data) {
+    const grid = document.getElementById('restaurantsGrid');
+    grid.innerHTML = '';
+    data.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'rest-card';
+      card.innerHTML = `
+        <div class="rest-img" style="background:linear-gradient(135deg,${r.bg},#0a0a0a)">
+          <span style="font-size:72px">${r.emoji}</span>
+          ${r.badge ? `<div class="rest-badge">${r.badge}</div>` : ''}
+          <div class="rest-fav" onclick="event.stopPropagation();toggleFav(this)">🤍</div>
+        </div>
+        <div class="rest-info">
+          <div class="rest-name">${r.name}</div>
+          <div class="rest-tags">${r.tags}</div>
+          <div class="rest-meta">
+            <div class="rest-rating">★ ${r.rating}</div>
+            <div class="rest-time">⏱ ${r.time}</div>
+            <div class="rest-cost">${r.cost}</div>
+          </div>
+        </div>`;
+      card.onclick = () => addToCart(r.name);
+      grid.appendChild(card);
+    });
+  }
+  renderRestaurants(restaurants);
+
+  function filterRestaurants(cuisine) {
+    const f = restaurants.filter(r => r.tags.toLowerCase().includes(cuisine.toLowerCase()) || r.name.toLowerCase().includes(cuisine.toLowerCase()));
+    renderRestaurants(f.length ? f : restaurants);
+  }
+
+  function addToCart(name) {
+    cart++;
+    document.getElementById('cartCount').textContent = cart;
+    document.getElementById('cartBtn').style.display = 'flex';
+    showToast(`Added ${name} to cart 🛒`);
+  }
+  function openCart() { showToast(`You have ${cart} item(s) in your cart!`); }
+  function toggleFav(btn) { btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍'; }
+
+  function handleSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (!q) return;
+    const f = restaurants.filter(r => r.name.toLowerCase().includes(q.toLowerCase()) || r.tags.toLowerCase().includes(q.toLowerCase()));
+    document.getElementById('restaurantsGrid').scrollIntoView({behavior:'smooth'});
+    renderRestaurants(f.length ? f : restaurants);
+    if (!f.length) showToast('No exact match — showing all restaurants');
+  }
+  document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') handleSearch(); });
+  function selectMode(mode) { showToast(`Browsing: ${mode}`); }
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:12px 22px;border-radius:50px;font-size:14px;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,0.25);z-index:1000;white-space:nowrap;';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2500);
+  }
+</script>
+</body>
+</html>
